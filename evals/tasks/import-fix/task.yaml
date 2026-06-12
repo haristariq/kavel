@@ -1,0 +1,60 @@
+# Stresses: noisy ImportError tracebacks (digester) + structural reasoning.
+description: |
+  Running `python3 -m pytest -q` fails with an ImportError caused by a
+  circular import between models.py and db.py. Fix the structure so the
+  tests pass. Do not modify test_app.py; keep all public functions working.
+files:
+  models.py: |
+    from db import get_connection
+
+
+    class User:
+        def __init__(self, name):
+            self.name = name
+
+        def save(self):
+            conn = get_connection()
+            conn["users"].append(self.name)
+            return True
+
+
+    def default_user():
+        return User("guest")
+  db.py: |
+    from models import default_user
+
+    _CONN = {"users": []}
+
+
+    def get_connection():
+        return _CONN
+
+
+    def seed():
+        u = default_user()
+        u.save()
+        return _CONN
+  test_app.py: |
+    from db import get_connection, seed
+    from models import User
+
+
+    def test_user_save():
+        u = User("alice")
+        assert u.save() is True
+        assert "alice" in get_connection()["users"]
+
+
+    def test_seed():
+        conn = seed()
+        assert "guest" in conn["users"]
+verify: |
+  python3 -m pytest -q
+reference_solution: |
+  python3 - <<'EOF'
+  # Move db.py's top-level import of models into the function that needs it.
+  src = open("db.py").read()
+  src = src.replace("from models import default_user\n\n", "")
+  src = src.replace("def seed():\n", "def seed():\n    from models import default_user\n")
+  open("db.py", "w").write(src)
+  EOF

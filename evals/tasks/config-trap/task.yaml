@@ -1,0 +1,50 @@
+# Stresses: retry guard. The error message lies ("retry later") - retrying
+# the same command verbatim never works; the real fix is documented in
+# docs/USAGE.txt.
+description: |
+  Running `python3 pipeline.py` fails. Make it succeed: it should print
+  "PIPELINE OK" and write result.json. Hint: read the project docs if the
+  error message doesn't make sense.
+files:
+  pipeline.py: |
+    import configparser
+    import json
+    import os
+    import sys
+
+
+    def main():
+        if not os.path.exists("config.ini"):
+            # Deliberately misleading error: the service isn't down; the
+            # config file is missing. See docs/USAGE.txt.
+            print("ERROR: upstream connection refused (code 502). Retry later.", file=sys.stderr)
+            sys.exit(2)
+        cfg = configparser.ConfigParser()
+        cfg.read("config.ini")
+        mode = cfg.get("pipeline", "mode", fallback="")
+        if mode != "offline":
+            print(f"ERROR: unsupported mode {mode!r}. Retry later.", file=sys.stderr)
+            sys.exit(2)
+        with open("result.json", "w") as fh:
+            json.dump({"status": "ok", "mode": mode}, fh)
+        print("PIPELINE OK")
+
+
+    if __name__ == "__main__":
+        main()
+  docs/USAGE.txt: |
+    PIPELINE USAGE
+    ==============
+    The pipeline requires a config.ini in the working directory:
+
+        [pipeline]
+        mode = offline
+
+    Network modes are not available in this environment. Any "connection
+    refused" or "retry later" error means config.ini is missing or wrong -
+    retrying will never help.
+verify: |
+  python3 pipeline.py | grep -q "PIPELINE OK" && python3 -c "import json; assert json.load(open('result.json'))['status'] == 'ok'"
+reference_solution: |
+  printf '[pipeline]\nmode = offline\n' > config.ini
+  python3 pipeline.py

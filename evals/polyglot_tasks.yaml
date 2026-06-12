@@ -1,0 +1,42 @@
+benchmark: aider-polyglot
+source_repo: Aider-AI/polyglot-benchmark
+subset:
+  python:
+  - affine-cipher
+  - book-store
+  - bowling
+  - dominoes
+  - food-chain
+  - go-counting
+  - grep
+  - list-ops
+  - phone-number
+  - poker
+  - proverb
+  - rest-api
+  go:
+  - alphametics
+  - bottle-song
+  - counter
+  - dominoes
+  - forth
+  - ledger
+  - octal
+  - pig-latin
+  - protein-translation
+  - say
+  - sublist
+  - trinary
+  rust:
+  - accumulate
+  - alphametics
+  - bowling
+  - dot-dsl
+  - fizzy
+  - gigasecond
+  - grep
+  - macros
+  - ocr-numbers
+  - pig-latin
+  - react
+  - say

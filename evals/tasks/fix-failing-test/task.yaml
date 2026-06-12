@@ -1,0 +1,23 @@
+description: |
+  The test suite in this workspace fails. Find the bug in calc.py and fix it
+  so that `python3 -m unittest test_calc` passes. Do not modify the tests.
+setup: ""
+verify: |
+  python3 -m unittest test_calc && ! git diff --name-only 2>/dev/null | grep -q test_calc.py
+files:
+  calc.py: |
+    def add(a, b):
+        return a - b  # bug: should be addition
+
+    def mul(a, b):
+        return a * b
+  test_calc.py: |
+    import unittest
+    from calc import add, mul
+
+    class CalcTest(unittest.TestCase):
+        def test_add(self):
+            self.assertEqual(add(2, 3), 5)
+
+        def test_mul(self):
+            self.assertEqual(mul(2, 3), 6)

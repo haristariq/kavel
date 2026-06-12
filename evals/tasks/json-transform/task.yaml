@@ -1,0 +1,16 @@
+description: |
+  input.json contains a list of records with "name" and "score" fields.
+  Write output.json containing only the records with score >= 50, sorted by
+  score descending, as a JSON array.
+files:
+  input.json: |
+    [{"name": "a", "score": 12}, {"name": "b", "score": 87},
+     {"name": "c", "score": 50}, {"name": "d", "score": 99},
+     {"name": "e", "score": 3}]
+verify: |
+  python3 - <<'EOF'
+  import json, sys
+  out = json.load(open("output.json"))
+  assert out == [{"name": "d", "score": 99}, {"name": "b", "score": 87},
+                 {"name": "c", "score": 50}], out
+  EOF

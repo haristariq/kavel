@@ -1,0 +1,5 @@
+description: |
+  Create a file named out.txt in the workspace root containing exactly the
+  line "hello from kavel" (no trailing whitespace).
+verify: |
+  [ "$(cat out.txt)" = "hello from kavel" ]

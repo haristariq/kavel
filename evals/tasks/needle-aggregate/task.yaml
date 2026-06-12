@@ -1,0 +1,26 @@
+# Stresses: observation diet + paging discipline (9,000 lines of logs).
+description: |
+  The logs/ directory contains shipment logs. Compute the TOTAL quantity
+  across all shipments that have sku=K11 AND status=DAMAGED, and write just
+  that number (one line) to damaged_total.txt in the workspace root.
+setup: |
+  python3 - <<'EOF'
+  import random
+  import os
+  random.seed(7)
+  skus = ["A1","B2","C3","D4","E5","F6","G7","H8","I9","J10","K11","L12"]
+  os.makedirs("logs", exist_ok=True)
+  for i in range(60):
+      lines = []
+      for j in range(150):
+          sku = random.choice(skus)
+          qty = random.randint(1, 40)
+          status = "DAMAGED" if random.random() < 0.05 else "OK"
+          lines.append(f"2026-06-0{(j % 7) + 1} shipment id={i*1000+j} sku={sku} qty={qty} status={status}")
+      open(f"logs/day_{i:02d}.log", "w").write("\n".join(lines) + "\n")
+  EOF
+verify: |
+  [ "$(cat damaged_total.txt | tr -d '[:space:]')" = "755" ]
+reference_solution: |
+  grep -h 'sku=K11 ' logs/*.log | grep 'status=DAMAGED' \
+    | sed 's/.*qty=\([0-9]*\).*/\1/' | paste -sd+ - | bc > damaged_total.txt

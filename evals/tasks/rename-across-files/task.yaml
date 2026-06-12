@@ -1,0 +1,58 @@
+# Stresses: multi-file edit discipline (str-replace across 4 files).
+description: |
+  This package uses the badly-named function `calc_total`. Rename it to
+  `compute_total` everywhere (definition and all call sites) so the test
+  suite passes and no reference to the old name remains in any .py file.
+  Do not modify test_shop.py.
+files:
+  pricing.py: |
+    def calc_total(items, tax_rate=0.0):
+        subtotal = sum(i["price"] * i["qty"] for i in items)
+        return round(subtotal * (1 + tax_rate), 2)
+  cart.py: |
+    from pricing import calc_total
+
+
+    class Cart:
+        def __init__(self):
+            self.items = []
+
+        def add(self, name, price, qty=1):
+            self.items.append({"name": name, "price": price, "qty": qty})
+
+        def checkout(self, tax_rate=0.0):
+            return calc_total(self.items, tax_rate)
+  invoice.py: |
+    from pricing import calc_total
+
+
+    def render_invoice(items, tax_rate):
+        total = calc_total(items, tax_rate)
+        lines = [f"{i['name']}: {i['qty']} x ${i['price']:.2f}" for i in items]
+        lines.append(f"TOTAL: ${total:.2f}")
+        return "\n".join(lines)
+  test_shop.py: |
+    from cart import Cart
+    from invoice import render_invoice
+    from pricing import compute_total
+
+
+    def test_compute_total():
+        assert compute_total([{"price": 10.0, "qty": 3}], 0.1) == 33.0
+
+
+    def test_cart_checkout():
+        c = Cart()
+        c.add("widget", 5.0, 4)
+        assert c.checkout() == 20.0
+
+
+    def test_invoice():
+        out = render_invoice([{"name": "bolt", "price": 0.5, "qty": 10}], 0.0)
+        assert "TOTAL: $5.00" in out
+verify: |
+  python3 -m pytest -q && ! grep -l 'calc_total' pricing.py cart.py invoice.py
+reference_solution: |
+  for f in pricing.py cart.py invoice.py; do
+    sed -i '' 's/calc_total/compute_total/g' "$f" 2>/dev/null || sed -i 's/calc_total/compute_total/g' "$f"
+  done

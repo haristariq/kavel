@@ -1,0 +1,50 @@
+{
+  "Kavel-Pro": {
+    "label": "Kavel-Pro",
+    "n": 36,
+    "solved": 36,
+    "pass_rate": 1.0,
+    "tok_per_solve": 51955.75,
+    "norm_usd_total": 0.79610974,
+    "norm_usd_per_solve": 0.022114159444444444,
+    "actual_usd_total": 0.796077
+  },
+  "Kavel-Flash": {
+    "label": "Kavel-Flash",
+    "n": 36,
+    "solved": 36,
+    "pass_rate": 1.0,
+    "tok_per_solve": 62623.02777777778,
+    "norm_usd_total": 0.8427333300000001,
+    "norm_usd_per_solve": 0.02340925916666667,
+    "actual_usd_total": 0.113941
+  },
+  "OpenCode-Pro": {
+    "label": "OpenCode-Pro",
+    "n": 36,
+    "solved": 36,
+    "pass_rate": 1.0,
+    "tok_per_solve": 110903.58333333333,
+    "norm_usd_total": 1.55407549,
+    "norm_usd_per_solve": 0.04316876361111111,
+    "actual_usd_total": 0.691418
+  },
+  "OpenCode-Flash": {
+    "label": "OpenCode-Flash",
+    "n": 36,
+    "solved": 36,
+    "pass_rate": 1.0,
+    "tok_per_solve": 115867.97222222222,
+    "norm_usd_total": 7.25796978,
+    "norm_usd_per_solve": 0.20161027166666667,
+    "actual_usd_total": 0.17991
+  },
+  "G1": {
+    "pass_delta": 0,
+    "kavel_norm_cps": 0.022114159444444444,
+    "opencode_norm_cps": 0.04316876361111111,
+    "kavel_cheaper_or_equal": true,
+    "PASS": true,
+    "branch": "held"
+  }
+}

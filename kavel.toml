@@ -1,0 +1,39 @@
+# kavel.toml - the harness genome.
+# The self-improvement loop may edit ONLY this file. Every field maps to
+# behavior in code; the proposer can flip values, rewrite instruction
+# strings, or author and register a SKILL.md - nothing else.
+
+[instructions]
+bootstrap = "Inspect the workspace, identify the required output artifact, create a first version of it early, then iterate."
+execution = "Prefer concrete edits over exploration. If a tool call fails, change parameters or strategy - never retry the same command verbatim."
+verification = "Verify with the most targeted command available. If exploring >6 turns without a state change, switch to implementing."
+
+[budget]
+max_tokens_per_task = 250_000
+wrapup_threshold = 0.80
+halftime_threshold = 0.50
+show_gauge = true
+
+[recon]
+enabled = true
+tree_depth = 2
+max_chars = 6_000
+
+[diet]
+max_obs_chars = 6_000
+head_lines = 60
+tail_lines = 20
+dedupe = true
+
+[compaction]
+trigger_context_tokens = 60_000
+handoff_sections = ["facts", "files_touched", "done", "next", "open_errors"]
+
+[middleware]
+loop_breaker_window = 5
+no_progress_turns = 8
+checker_enabled = true
+checker_max_retries = 1
+
+[skills]
+paths = []

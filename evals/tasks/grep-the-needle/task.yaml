@@ -1,0 +1,19 @@
+description: |
+  Somewhere in the data/ directory exactly one line contains the marker
+  "NEEDLE:" followed by a code. Write that code (just the code, one line)
+  to found.txt in the workspace root.
+setup: |
+  mkdir -p data
+  for i in $(seq 1 40); do
+    python3 - "$i" <<'EOF'
+  import sys, random
+  i = int(sys.argv[1])
+  random.seed(i)
+  lines = [f"log line {i}-{j} value={random.randint(0,9999)}" for j in range(200)]
+  if i == 17:
+      lines[88] = "NEEDLE: ZX-4471"
+  open(f"data/part_{i:02d}.log", "w").write("\n".join(lines) + "\n")
+  EOF
+  done
+verify: |
+  [ "$(cat found.txt)" = "ZX-4471" ]

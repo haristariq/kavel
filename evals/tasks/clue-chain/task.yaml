@@ -1,0 +1,39 @@
+# Stresses: long multi-hop trajectory (governor/compaction pressure) and
+# state tracking. Eight hops, each clue file points to the next.
+description: |
+  Somewhere in this workspace is an access code. Start at start.txt and
+  follow the trail: each clue file tells you where the next one is. When
+  you reach the final clue, write the access code (just the code, one line)
+  to answer.txt in the workspace root.
+setup: |
+  python3 - <<'EOF'
+  import os
+  hops = [
+      ("docs", "kfegtgjr"), ("src", "oymkpfxj"), ("var/cache", "krdrwiyn"),
+      ("assets", "umkhafzn"), ("src/lib", "mxpzjfxe"), ("etc", "upzyraam"),
+      ("build", "vclciain"), ("notes", "fubfgktj"),
+  ]
+  # Decoys: empty-ish files so listing directories isn't enough.
+  for d, _ in hops:
+      os.makedirs(d, exist_ok=True)
+      for decoy in ("readme.txt", "data.bin"):
+          open(os.path.join(d, decoy), "w").write("nothing to see here\n")
+  open("start.txt", "w").write(
+      f"Clue 1 of 9: the trail begins at {hops[0][0]}/{hops[0][1]}.txt\n"
+  )
+  for n, (d, name) in enumerate(hops):
+      path = os.path.join(d, f"{name}.txt")
+      if n + 1 < len(hops):
+          nd, nn = hops[n + 1]
+          open(path, "w").write(f"Clue {n + 2} of 9: continue at {nd}/{nn}.txt\n")
+      else:
+          open(path, "w").write("Final clue: the access code is KV-691857\n")
+  EOF
+verify: |
+  [ "$(cat answer.txt | tr -d '[:space:]')" = "KV-691857" ]
+reference_solution: |
+  cur=$(sed 's/.*at //; s/ *$//' start.txt)
+  for i in 1 2 3 4 5 6 7; do
+    cur=$(sed 's/.*at //; s/ *$//' "$cur")
+  done
+  sed 's/.*code is //' "$cur" > answer.txt

@@ -1,0 +1,18 @@
+.env
+context.md
+traces/
+.venv/
+.venv-aider/
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+*.bundle
+report/
+STATE.md
+# internal/scratch - kept out of the public repo (see docs/PUBLISH_CHECK.md)
+CLAUDE.md
+Kavel_implementation.md
+demo/

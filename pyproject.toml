@@ -1,0 +1,38 @@
+[project]
+name = "kavel"
+version = "0.1.0"
+description = "The efficiency-frontier harness: a self-improving agent harness that optimizes tokens-per-solve, not just pass rate."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+report = ["matplotlib>=3.8", "pyyaml>=6.0"]
+vision = ["pillow>=10.0"]   # multimodal read_file (vision-diet); degrades gracefully if absent
+dev = ["pytest>=8.0", "matplotlib>=3.8", "pyyaml>=6.0", "ruff>=0.6"]
+
+[project.scripts]
+kavel = "kavel.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kavel*", "miner*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# Enforce bug-catching rules (pyflakes + syntax). The project deliberately uses
+# compact multi-statement lines and short loop names in eval/plotting scripts;
+# those cosmetic nags are not enforced.
+extend-ignore = ["E402", "E702", "E731", "E741"]

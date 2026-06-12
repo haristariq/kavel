@@ -1,0 +1,36 @@
+# Stresses: exact-format output + verification precision (held-out).
+description: |
+  orders.csv lists placed orders; shipped.csv lists shipped ones. Write
+  missing.txt containing the order_id of every order that was placed but
+  NOT shipped - sorted ascending numerically, one id per line, nothing else.
+setup: |
+  python3 - <<'EOF'
+  import random
+  random.seed(31)
+  order_ids = random.sample(range(10000, 99999), 120)
+  shipped = set(random.sample(order_ids, 97))
+  with open("orders.csv", "w") as fh:
+      fh.write("order_id,customer,amount\n")
+      for oid in order_ids:
+          fh.write(f"{oid},cust{oid % 50},{random.randint(5, 500)}.00\n")
+  with open("shipped.csv", "w") as fh:
+      fh.write("order_id,carrier\n")
+      for oid in sorted(shipped):
+          fh.write(f"{oid},{'UPS' if oid % 2 else 'FEDEX'}\n")
+  EOF
+verify: |
+  python3 - <<'EOF'
+  import csv
+  orders = {r["order_id"] for r in csv.DictReader(open("orders.csv"))}
+  shipped = {r["order_id"] for r in csv.DictReader(open("shipped.csv"))}
+  expected = "\n".join(sorted(orders - shipped, key=int)) + "\n"
+  assert open("missing.txt").read() == expected
+  EOF
+reference_solution: |
+  python3 - <<'EOF'
+  import csv
+  orders = {r["order_id"] for r in csv.DictReader(open("orders.csv"))}
+  shipped = {r["order_id"] for r in csv.DictReader(open("shipped.csv"))}
+  missing = sorted(orders - shipped, key=int)
+  open("missing.txt", "w").write("\n".join(missing) + "\n")
+  EOF

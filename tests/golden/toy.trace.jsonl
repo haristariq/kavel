@@ -1,0 +1,9 @@
+{"ev": "meta", "run_id": "golden_toy", "model": "scripted", "harness_sha": "dev", "seed": 0, "task": "Create a file named out.txt containing exactly the line 'hello from kavel'."}
+{"ev": "recon", "chars": 136, "stack": "unknown", "test_cmd": null}
+{"ev": "llm", "turn": 1, "in_fresh": 100, "in_cache_read": 400, "in_cache_write": 0, "out": 50, "usd": 0.000145, "latency_ms": 5}
+{"ev": "tool", "turn": 1, "name": "bash", "cmd_hash": "1de700c29687", "obs_chars_raw": 118, "obs_chars_sent": 118, "dieted": false, "dedupe_hit": false, "exit_code": 0}
+{"ev": "llm", "turn": 2, "in_fresh": 100, "in_cache_read": 400, "in_cache_write": 0, "out": 50, "usd": 0.000145, "latency_ms": 5}
+{"ev": "tool", "turn": 2, "name": "bash", "cmd_hash": "24031b87163e", "obs_chars_raw": 19, "obs_chars_sent": 19, "dieted": false, "dedupe_hit": false, "exit_code": 0}
+{"ev": "llm", "turn": 3, "in_fresh": 100, "in_cache_read": 400, "in_cache_write": 0, "out": 50, "usd": 0.000145, "latency_ms": 5}
+{"ev": "evidence", "turn": 3, "claim": "hello from kavel", "rerun": "hello from kavel", "reproduced": true}
+{"ev": "final", "outcome": "pass", "tokens_total": 1650, "tokens_in_fresh": 300, "tokens_in_cache_read": 1200, "tokens_in_cache_write": 0, "tokens_out": 150, "usd_total": 0.000435, "wall_s": 0.0, "tool_calls": 2, "handoffs": 0}

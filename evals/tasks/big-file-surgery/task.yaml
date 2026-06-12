@@ -1,0 +1,45 @@
+# Stresses: read-cap enforcement. bigmod.py is ~700 lines, so full reads
+# are rejected - the agent must locate the bugs with grep/ranged reads and
+# fix them with targeted str-replace edits.
+description: |
+  The test suite fails: three of the hundred functions in bigmod.py return
+  wrong values. Find them and fix them so `python3 -m pytest -q` passes.
+  Do not modify test_bigmod.py.
+setup: |
+  python3 - <<'EOF'
+  bugs = {7: "return x - 7", 42: "return x - 42", 88: "return x * 88"}
+  lines = ['"""A large generated module of offset functions."""', ""]
+  for i in range(100):
+      lines += [
+          f"def f_{i:02d}(x):",
+          f'    """Add {i} to x.',
+          "",
+          "    Generated function; do not edit the docstring.",
+          '    """',
+          f"    {bugs.get(i, f'return x + {i}')}",
+          "",
+      ]
+  open("bigmod.py", "w").write("\n".join(lines) + "\n")
+  EOF
+files:
+  test_bigmod.py: |
+    import pytest
+
+    import bigmod
+
+
+    @pytest.mark.parametrize("i", range(100))
+    def test_offset(i):
+        fn = getattr(bigmod, f"f_{i:02d}")
+        assert fn(5) == 5 + i, f"f_{i:02d} is wrong"
+verify: |
+  rm -rf __pycache__ .pytest_cache
+  python3 -m pytest -q
+reference_solution: |
+  python3 - <<'EOF'
+  src = open("bigmod.py").read()
+  src = src.replace("    return x - 7\n", "    return x + 7\n")
+  src = src.replace("    return x - 42\n", "    return x + 42\n")
+  src = src.replace("    return x * 88\n", "    return x + 88\n")
+  open("bigmod.py", "w").write(src)
+  EOF

@@ -1,0 +1,71 @@
+# The FROZEN task subset + held-in/held-out split + seeds.
+# Pre-registration: this split is committed BEFORE any improvement round
+# and never edited afterward (§7). The noise margin is pre-registered too.
+#
+# 12 local tasks, 8 held-in / 4 held-out. Mixed difficulty by design:
+# easy tasks the model already solves (efficiency signal), plus tasks that
+# stress specific mechanisms - diet (needle-aggregate), retry guard
+# (config-trap), read caps (big-file-surgery), long trajectories
+# (clue-chain), and completion honesty (test-blind-spot).
+#
+# source: "harbor" + the frozen TB2 ids replaces this for the paper-grade
+# benchmark, AFTER verifying Harbor's current agent interface (tb_agent.py).
+
+source: local
+seeds: [1, 2]
+noise_margin_tasks: 1
+
+held_in:
+  - hello-artifact
+  - fix-failing-test
+  - grep-the-needle
+  - needle-aggregate
+  - rename-across-files
+  - import-fix
+  - config-trap
+  - big-file-surgery
+
+held_out:
+  - json-transform
+  - csv-reconcile
+  - clue-chain
+  - test-blind-spot
+
+# FROZEN Terminal-Bench 2.0 subset (pre-registered 2026-06-10, before any
+# TB2 improvement round). Selection: no multimodal, no large external
+# downloads, no hours-long builds, mixed difficulty.
+harbor_dataset: terminal-bench@2.0
+harbor_held_in:
+  - extract-elf
+  - fix-git
+  - git-multibranch
+  - regex-log
+  - log-summary-date-ranges
+  - openssl-selfsigned-cert
+  - sqlite-db-truncate
+  - password-recovery
+  - vulnerable-secret
+  - fix-code-vulnerability
+  - multi-source-data-merger
+  - large-scale-text-editing
+  - dna-insert
+  - polyglot-c-py
+  - write-compressor
+  - query-optimize
+  - largest-eigenval
+  - constraints-scheduling
+  - gcode-to-text
+  - mailman
+harbor_held_out:
+  - git-leak-recovery
+  - sanitize-git-repo
+  - nginx-request-logging
+  - financial-document-processor
+  - dna-assembly
+  - regex-chess
+  - chess-best-move
+  - schemelike-metacircular-eval
+  - prove-plus-comm
+  - overfull-hbox
+  - db-wal-recovery
+  - headless-terminal
